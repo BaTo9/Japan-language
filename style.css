@@ -1656,7 +1656,7 @@ hiragana KANA GRID 5 БАГАНА ===== */
 /* ===== EXTRA SECTION (Дакүон) ===== */
 .extra-section {
     max-width: 800px;
-    margin: 0 auto;
+    margin: 0 auto 2rem auto;
     padding: 2rem 1rem;
     background: var(--bg-navbar);
     border: 1px solid var(--border-color);
@@ -1673,17 +1673,17 @@ hiragana KANA GRID 5 БАГАНА ===== */
 
 .extra-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
 }
 
 .extra-grid span {
     background: var(--bg-body);
-    padding: 8px 4px;
+    padding: 12px 6px;
     border-radius: 10px;
     text-align: center;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     transition: all 0.2s;
@@ -1716,7 +1716,7 @@ hiragana KANA GRID 5 БАГАНА ===== */
         font-size: 0.75rem;
     }
     .extra-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
     .kana-card-5.empty-card {
         min-height: 75px;
@@ -1744,7 +1744,7 @@ hiragana KANA GRID 5 БАГАНА ===== */
         padding: 1px 6px;
     }
     .extra-grid {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
     .extra-section {
         padding: 1.5rem 0.8rem;
@@ -1753,8 +1753,8 @@ hiragana KANA GRID 5 БАГАНА ===== */
         font-size: 1rem;
     }
     .extra-grid span {
-        font-size: 0.8rem;
-        padding: 6px 2px;
+        font-size: 1rem;
+        padding: 10px 4px;
     }
     .kana-card-5.empty-card {
         min-height: 65px;
