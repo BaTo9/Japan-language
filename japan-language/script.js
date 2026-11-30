@@ -246,7 +246,7 @@ const translations = {
         kanji_desc: 'Япон хэлний ханз тэмдэгтүүдийг түвшингээр судлаарай. Ханзан дээр дарж дэлгэрэнгүй мэдээлэл аваарай.',
         kanji_click_hint: '👆 Ханзан дээр дарж дэлгэрэнгүй мэдээлэл авах',
         
-        level_n5: '📘 N5 түвшин — 91 ханз',
+        level_n5: '📘 N5 түвшин — 106 ханз',
         level_n5_desc: 'Япон хэлний үндсэн ханзнууд. Өдөр тутмын хэрэглээний хамгийн чухал тэмдэгтүүд.',
         level_n4: '📗 N4 түвшин — 166 ханз',
         level_n4_desc: 'Өдөр тутмын амьдралд түгээмэл хэрэглэгддэг ханзнууд.',
@@ -262,7 +262,7 @@ const translations = {
         vocabulary_title: '📝 Шинэ үг',
         vocabulary_subtitle: 'N5 түвшний шинэ үгэс',
 
-        kanji_footer_title: '📘 N5 түвшин — 108 ханз',
+        kanji_footer_title: '📘 N5 түвшин — 106 ханз',
         kanji_footer_hint: '👆 Ханзан дээр дарж дэлгэрэнгүй хараарай',
         
         // quiz
@@ -518,7 +518,7 @@ listening_title: '🎧 Сонсголын дасгал',
          kanji_desc: 'Study Japanese kanji characters by level. Click on a kanji to see detailed information.',
          kanji_click_hint: '👆 Click on a kanji for details',
          
-         level_n5: '📘 N5 Level — 91 Kanji',
+         level_n5: '📘 N5 Level — 106 Kanji',
          level_n5_desc: 'Basic kanji for everyday use. The most important characters for daily life.',
          level_n4: '📗 N4 Level — 166 Kanji',
          level_n4_desc: 'Commonly used kanji in everyday life.',
@@ -534,7 +534,7 @@ listening_title: '🎧 Сонсголын дасгал',
         vocabulary_title: '📝 New Words',
         vocabulary_subtitle: 'N5 Level New Words',
             
-        kanji_footer_title: '📘 N5 Level — 108 Kanji',
+        kanji_footer_title: '📘 N5 Level — 106 Kanji',
         kanji_footer_hint: '👆 Click on a kanji to see details',
     vocabulary_title: '📝 Vocabulary',
     vocabulary_subtitle: 'Vocabulary sorted by level',
@@ -774,7 +774,7 @@ grammar_level_n1: '📕 N1 Level',
           kanji_desc: 'レベル別に漢字を学びましょう。漢字をクリックして詳細情報を表示します。',
           kanji_click_hint: '👆 クリックして詳細を表示',
           
-          level_n5: '📘 N5レベル — 91漢字',
+          level_n5: '📘 N5レベル — 106漢字',
           level_n5_desc: '日本語の基本漢字。日常生活で最も重要な文字。',
           level_n4: '📗 N4レベル — 166漢字',
           level_n4_desc: '日常生活でよく使われる漢字。',
@@ -792,7 +792,7 @@ grammar_level_n1: '📕 N1 Level',
     vocabulary_subtitle: 'N5レベルの新単語',
     
     
-        kanji_footer_title: '📘 N5レベル — 108漢字',
+        kanji_footer_title: '📘 N5レベル — 106漢字',
         kanji_footer_hint: '👆 クリックして詳細を表示',
     vocabulary_title: '📝 語彙',
     vocabulary_subtitle: 'レベル別の語彙リスト',
