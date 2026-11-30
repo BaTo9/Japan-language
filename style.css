@@ -1837,7 +1837,7 @@ hiragana KANA GRID 5 БАГАНА ===== */
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
     .kanji-grid-5 {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 10px;
     }
     .kanji-card-5 {
@@ -1857,7 +1857,7 @@ hiragana KANA GRID 5 БАГАНА ===== */
 
 @media (max-width: 480px) {
     .kanji-grid-5 {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 8px;
     }
     .kanji-card-5 {
@@ -2651,7 +2651,7 @@ LEVEL SECTION - ТӨВЛӨРСӨН
   ================ */
 @media (max-width: 992px) {
     .kanji-grid-5 {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 14px;
         max-width: 700px;
         padding: 0 15px;
@@ -2671,7 +2671,7 @@ LEVEL SECTION - ТӨВЛӨРСӨН
 
 @media (max-width: 600px) {
     .kanji-grid-5 {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 12px;
         max-width: 400px;
         padding: 0 10px;
