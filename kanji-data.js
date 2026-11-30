@@ -1,5 +1,5 @@
 // ===========================
-// KANJI DATA - N5 LEVEL (108 Kanji)
+// KANJI DATA - N5 LEVEL (87 Kanji)
 // ===========================
 
 const kanjiData = {
@@ -611,6 +611,94 @@ const kanjiData = {
     example: "話す（はなす）",
     translation: "Ярих",
     description: "Ярих үйлийг илэрхийлдэг ханз."
+  },
+  "何": {
+    meaning: "Юу, хэд",
+    kunyomi: "なに",
+    onyomi: "ナン",
+    example: "何時（なんじ）",
+    translation: "Хэдэн цаг",
+    description: "Юу, хэд гэсэн утгатай ханз."
+  },
+  "今": {
+    meaning: "Одоо",
+    kunyomi: "いま",
+    onyomi: "コン、キン",
+    example: "今日（きょう）",
+    translation: "Өнөөдөр",
+    description: "Одоо гэсэн утгатай ханз."
+  },
+  "毎": {
+    meaning: "Бүр, болгон",
+    kunyomi: "",
+    onyomi: "マイ",
+    example: "毎日（まいにち）",
+    translation: "Өдөр бүр",
+    description: "Бүр, болгон гэсэн утгатай ханз."
+  },
+  "半": {
+    meaning: "Хагас",
+    kunyomi: "",
+    onyomi: "ハン",
+    example: "七時半（しちじはん）",
+    translation: "Долоон цаг хагас",
+    description: "Хагас гэсэн утгатай ханз."
+  },
+  "週": {
+    meaning: "Долоо хоног",
+    kunyomi: "",
+    onyomi: "シュウ",
+    example: "今週（こんしゅう）",
+    translation: "Энэ долоо хоног",
+    description: "Долоо хоног гэсэн утгатай ханз."
+  },
+  "気": {
+    meaning: "Сэтгэл, агаар, эрч хүч",
+    kunyomi: "",
+    onyomi: "キ、ケ",
+    example: "元気（げんき）",
+    translation: "Эрүүл чийрэг, эрч хүчтэй",
+    description: "Сэтгэл, агаар, эрч хүч гэсэн утгатай ханз."
+  },
+  "犬": {
+    meaning: "Нохой",
+    kunyomi: "いぬ",
+    onyomi: "ケン",
+    example: "子犬（こいぬ）",
+    translation: "Гөлөг",
+    description: "Нохой гэсэн утгатай ханз."
+  },
+  "病": {
+    meaning: "Өвчин",
+    kunyomi: "やまい",
+    onyomi: "ビョウ",
+    example: "病院（びょういん）",
+    translation: "Эмнэлэг",
+    description: "Өвчин гэсэн утгатай ханз."
+  },
+  "院": {
+    meaning: "Байгууллага, хүрээлэн",
+    kunyomi: "",
+    onyomi: "イン",
+    example: "病院（びょういん）",
+    translation: "Эмнэлэг",
+    description: "Байгууллага, хүрээлэн гэсэн утгатай ханз."
+  },
+  "間": {
+    meaning: "Завсар, хооронд",
+    kunyomi: "あいだ、ま",
+    onyomi: "カン、ケン",
+    example: "時間（じかん）",
+    translation: "Хугацаа",
+    description: "Завсар, хооронд гэсэн утгатай ханз."
+  },
+  "立": {
+    meaning: "Зогсох, босох",
+    kunyomi: "た",
+    onyomi: "リツ",
+    example: "立つ（たつ）",
+    translation: "Босох",
+    description: "Зогсох, босох гэсэн утгатай ханз."
   }
 };
 
