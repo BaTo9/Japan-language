@@ -1687,6 +1687,10 @@ hiragana KANA GRID 5 БАГАНА ===== */
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .extra-grid span:hover {
