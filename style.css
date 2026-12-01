@@ -4170,3 +4170,10 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     .nav-links a:hover,
     .nav-links a.active { color: #e60012; }
 }
+
+/* ===== DESKTOP: цэс баруун талд, icon-ууд цэсийн зүүн талд (2026-12-01) ===== */
+@media (min-width: 1200px) {
+    .nav-actions { order: 2; }
+    .nav-links { order: 3; flex: none; margin-left: 18px; }
+    .hamburger { order: 4; }
+}
