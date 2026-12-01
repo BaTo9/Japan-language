@@ -97,7 +97,17 @@
                 <p data-i18n="quiz_desc">Асуултад хариулж мэдлэгээ шалгаарай.</p>
             </div>
 
-            <div class="quiz-container fade-in" id="quizBox">
+                        <div class="quiz-container fade-in" id="levelPicker">
+                <h2 class="level-picker-title">Түвшнээ сонгоно уу</h2>
+                <div class="level-picker-grid">
+                    <button class="level-pick-btn" data-level="N5"><span class="lp-emoji">📘</span><span class="lp-name">N5</span><span class="lp-desc">Хирагана · Катакана · Ханз · Үгс</span></button>
+                    <button class="level-pick-btn" data-level="N4"><span class="lp-emoji">📗</span><span class="lp-name">N4</span><span class="lp-desc">Ханз — 166 тэмдэгт</span></button>
+                    <button class="level-pick-btn" data-level="N3"><span class="lp-emoji">📙</span><span class="lp-name">N3</span><span class="lp-desc">Ханз — 297 тэмдэгт</span></button>
+                    <button class="level-pick-btn" data-level="N2"><span class="lp-emoji">📕</span><span class="lp-name">N2</span><span class="lp-desc">Ханз — 292 тэмдэгт</span></button>
+                </div>
+            </div>
+
+            <div class="quiz-container fade-in" id="quizBox" style="display:none;">
                 <div class="quiz-status">
                     <span class="quiz-counter" id="quizCounter"></span>
                     <span class="quiz-score" id="quizScore"></span>
@@ -116,6 +126,7 @@
                 <div class="result-stats" id="resultStats"></div>
                 <div class="result-percent" id="resultPercent"></div>
                 <button class="quiz-restart-btn" id="quizRestartBtn" data-i18n="quiz_restart">🔄 Дахиж эхлэх</button>
+                <button class="quiz-restart-btn" id="quizLevelBtn">📚 Түвшин солих</button>
             </div>
         </div>
     </main>
@@ -148,6 +159,7 @@
     <script src="../hiragana.js"></script>
     <script src="../katakana.js"></script>
     <script src="../kanji-data.js"></script>
+    <script src="../kanji-levels.js"></script>
     <script src="../vocabulary-data.js"></script>
     <script>
 function t(key) {
@@ -171,6 +183,9 @@ function t(key) {
     if (!questionEl) return;
 
     var TOTAL = 10;
+    var currentLevel = 'N5';
+    var pickerEl = document.getElementById('levelPicker');
+    var levelBtn = document.getElementById('quizLevelBtn');
     var questions = [];
     var current = 0;
     var score = 0;
@@ -188,7 +203,16 @@ function t(key) {
         return shuffle(arr.filter(function(x) { return x !== exclude; })).slice(0, n);
     }
 
-    function buildQuestions() {
+    function buildQuestions(level) {
+        if (level && level !== 'N5' && typeof kanjiLevels !== 'undefined' && kanjiLevels[level]) {
+            var items = kanjiLevels[level];
+            var meanings = [];
+            items.forEach(function(it) { if (meanings.indexOf(it.meaning) === -1) meanings.push(it.meaning); });
+            return shuffle(items.slice()).slice(0, TOTAL).map(function(it) {
+                var opts = shuffle([it.meaning].concat(pick(meanings, 3, it.meaning)));
+                return { q: it.char, a: it.meaning, opts: opts };
+            });
+        }
         var pool = [];
         if (typeof hiraganaData !== 'undefined') {
             hiraganaData.slice(0, 46).forEach(function(k) {
@@ -217,7 +241,7 @@ function t(key) {
     }
 
     function renderStatus() {
-        counterEl.textContent = t('quiz_question') + ' ' + (current + 1) + ' / ' + questions.length;
+        counterEl.textContent = currentLevel + ' • ' + t('quiz_question') + ' ' + (current + 1) + ' / ' + questions.length;
         scoreEl.textContent = t('quiz_score_label') + ': ' + score;
     }
 
@@ -272,26 +296,49 @@ function t(key) {
         if (score > best) localStorage.setItem('jp_quiz_best', String(score));
     }
 
-    function start() {
-        questions = buildQuestions();
+    function start(level) {
+        if (level) currentLevel = level;
+        questions = buildQuestions(currentLevel);
         current = 0;
         score = 0;
+        if (pickerEl) pickerEl.style.display = 'none';
         boxEl.style.display = 'block';
         resultEl.style.display = 'none';
         renderQuestion();
+    }
+
+    function showPicker() {
+        boxEl.style.display = 'none';
+        resultEl.style.display = 'none';
+        if (pickerEl) pickerEl.style.display = 'block';
     }
 
     nextBtn.addEventListener('click', function() {
         if (current < questions.length - 1) { current++; renderQuestion(); }
         else finish();
     });
-    restartBtn.addEventListener('click', start);
+    restartBtn.addEventListener('click', function() { start(); });
+    if (levelBtn) levelBtn.addEventListener('click', showPicker);
+    if (pickerEl) pickerEl.querySelectorAll('.level-pick-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() { start(btn.getAttribute('data-level')); });
+    });
     document.addEventListener('languageChanged', function() {
         if (resultEl.style.display === 'none') renderStatus();
         nextBtn.textContent = (current === questions.length - 1) ? t('quiz_finish') : t('quiz_next');
     });
-    start();
 })();
     </script>
+
+<style>
+.level-picker-title { text-align: center; margin-bottom: 1.1rem; font-size: 1.25rem; }
+.level-picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 768px) { .level-picker-grid { grid-template-columns: repeat(4, 1fr); } }
+.level-pick-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 10px; border-radius: 14px; border: 2px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-family: inherit; transition: border-color 0.2s ease, transform 0.15s ease; }
+.level-pick-btn:hover, .level-pick-btn:active { border-color: #e60012; transform: translateY(-2px); }
+.lp-emoji { font-size: 1.7rem; }
+.lp-name { font-size: 1.15rem; font-weight: 700; }
+.lp-desc { font-size: 0.72rem; color: var(--text-secondary); text-align: center; line-height: 1.35; }
+#quizLevelBtn { margin-left: 8px; }
+</style>
 </body>
 </html>
