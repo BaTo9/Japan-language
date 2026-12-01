@@ -486,5 +486,84 @@
     </nav>
 
     <script src="../script.js"></script>
+
+    <!-- ===== КАНА ДЭЛГЭРЭНГҮЙ ЦОНХ ===== -->
+    <div class="modal-overlay" id="kanaModal">
+        <div class="modal-container">
+            <button class="modal-close" id="kanaModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content">
+                <div class="modal-char" id="kanaModalChar">あ</div>
+                <div class="modal-row">
+                    <span class="modal-label">🔤 Ромадзи</span>
+                    <span class="modal-value" id="kanaModalRomaji">a</span>
+                </div>
+                <div class="modal-row" id="kanaModalMnRow">
+                    <span class="modal-label" id="kanaModalMnLabel">🇲🇳 Монгол дуудлага</span>
+                    <span class="modal-value" id="kanaModalMn">А</span>
+                </div>
+                <div class="modal-row">
+                    <span class="modal-label">📚 Төрөл</span>
+                    <span class="modal-value" id="kanaModalType">Хирагана</span>
+                </div>
+                <button class="modal-fav-btn" id="kanaModalSpeak">🔊 Сонсох</button>
+            </div>
+        </div>
+    </div>
+<style>
+.kana-card-5, .extra-grid > span { cursor: pointer; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('kanaModal');
+    if (!modal) return;
+    var charEl = document.getElementById('kanaModalChar');
+    var romajiEl = document.getElementById('kanaModalRomaji');
+    var mnEl = document.getElementById('kanaModalMn');
+    var mnRow = document.getElementById('kanaModalMnRow');
+    var currentKana = '';
+    function openKana(kana, romaji, mn) {
+        currentKana = kana;
+        charEl.textContent = kana;
+        romajiEl.textContent = romaji || '';
+        if (mn) { mnEl.textContent = mn; document.getElementById('kanaModalMnLabel').textContent = (mn.indexOf('行') !== -1) ? '📍 Мөр' : '🇲🇳 Монгол дуудлага'; mnRow.style.display = ''; }
+        else { mnRow.style.display = 'none'; }
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeKana() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (window.speechSynthesis) speechSynthesis.cancel();
+    }
+    document.querySelectorAll('.kana-card-5').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var ch = card.querySelector('.kana-char');
+            var ro = card.querySelector('.kana-romaji');
+            var gr = card.querySelector('.kana-group');
+            if (ch) openKana(ch.textContent.trim(), ro ? ro.textContent.trim() : '', gr ? gr.textContent.trim() : '');
+        });
+    });
+    document.querySelectorAll('.extra-grid > span').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            var parts = chip.textContent.trim().split(/\s+/);
+            if (parts.length >= 2) openKana(parts[0], parts.slice(1).join(' '), '');
+            else if (parts.length === 1) openKana(parts[0], '', '');
+        });
+    });
+    document.getElementById('kanaModalClose').addEventListener('click', closeKana);
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeKana(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeKana(); });
+    document.getElementById('kanaModalSpeak').addEventListener('click', function() {
+        if (!currentKana || !window.speechSynthesis) return;
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(currentKana);
+        u.lang = 'ja-JP';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    });
+});
+</script>
 </body>
 </html>
