@@ -4126,3 +4126,13 @@ LEVEL SECTION - ТӨВЛӨРСӨН
 .hero::before {
     z-index: 1;
 }
+
+/* ===== SHOWCASE КАРТ БҮХЭЛДЭЭ ДАРДАГ (2026-12-01) ===== */
+.showcase-card {
+    cursor: pointer;
+}
+.showcase-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
