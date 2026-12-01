@@ -4104,3 +4104,25 @@ LEVEL SECTION - ТӨВЛӨРСӨН
 .menu-links {
     width: 100%;
 }
+
+/* ===== ЛОГО ЗУРАГ + HERO БҮДГЭР ДЭВСГЭР (2026-12-01) ===== */
+.nav-logo-img {
+    height: 42px;
+    width: 42px;
+    object-fit: cover;
+    border-radius: 11px;
+    display: block;
+}
+.hero {
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute;
+    inset: -14px;
+    background: url('Img/IMG_1773.jpeg') center / cover no-repeat;
+    filter: blur(7px) brightness(0.7);
+    z-index: 0;
+}
+.hero::before {
+    z-index: 1;
+}
