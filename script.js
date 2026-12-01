@@ -206,7 +206,7 @@ const translations = {
         card_lessons_level: 'Бүх түвшин',
         card_lessons_link: 'Судлах →',
         quiz_title: '❓ Шалгалт',
-        quiz_desc: '20 асуултаас бүрдсэн багц. Хариултаа сонгоод үргэлжлүүлээрэй.',
+        quiz_desc: '10 асуултаас бүрдсэн багц. Хариултаа сонгоод үргэлжлүүлээрэй.',
         // ===== MN (Монгол) =====
 
         // ... өмнөх түлхүүрүүд ...
@@ -497,7 +497,7 @@ listening_title: '🎧 Сонсголын дасгал',
         card_lessons_level: 'All levels',
         card_lessons_link: 'Study →',
         quiz_title: '❓ Quiz',
-        quiz_desc: 'A set of 20 questions. Select your answer and continue.',
+        quiz_desc: 'A set of 10 questions. Select your answer and continue.',
         
         
         quiz_level_n5: '📘 N5 Level',
@@ -738,7 +738,7 @@ grammar_level_n1: '📕 N1 Level',
         card_lessons_level: '全レベル',
         card_lessons_link: '学ぶ →',
         quiz_title: '❓ クイズ',
-        quiz_desc: '20問のセット。答えを選んで続けてください。',
+        quiz_desc: '10問のセット。答えを選んで続けてください。',
            quiz_next: '次の質問 →',
        quiz_next_batch: '📚 次のセット →',
        quiz_restart: '🔄 やり直す',
