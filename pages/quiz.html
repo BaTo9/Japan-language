@@ -108,6 +108,7 @@
             </div>
 
             <div class="quiz-container fade-in" id="quizBox" style="display:none;">
+                <button class="quiz-back-btn" id="quizBackBtn">← Буцах</button>
                 <div class="quiz-status">
                     <span class="quiz-counter" id="quizCounter"></span>
                     <span class="quiz-score" id="quizScore"></span>
@@ -319,6 +320,8 @@ function t(key) {
     });
     restartBtn.addEventListener('click', function() { start(); });
     if (levelBtn) levelBtn.addEventListener('click', showPicker);
+    var backBtn = document.getElementById('quizBackBtn');
+    if (backBtn) backBtn.addEventListener('click', showPicker);
     if (pickerEl) pickerEl.querySelectorAll('.level-pick-btn').forEach(function(btn) {
         btn.addEventListener('click', function() { start(btn.getAttribute('data-level')); });
     });
@@ -339,6 +342,8 @@ function t(key) {
 .lp-name { font-size: 1.15rem; font-weight: 700; }
 .lp-desc { font-size: 0.72rem; color: var(--text-secondary); text-align: center; line-height: 1.35; }
 #quizLevelBtn { margin-left: 8px; }
+.quiz-back-btn { display: inline-block; margin-bottom: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.quiz-back-btn:hover { border-color: #e60012; color: #e60012; }
 </style>
 </body>
 </html>
