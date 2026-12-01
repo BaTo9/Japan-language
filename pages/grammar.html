@@ -96,7 +96,12 @@
                 <h1 data-i18n="grammar_title">📚 Япон хэлний дүрэм</h1>
                 <p data-i18n="grammar_subtitle">Түвшингээр эрэмбэлсэн дүрмийн тайлбар</p>
             </div>
-            <div class="grammar-list">
+                        <div class="level-section">
+                <div class="level-header fade-in">
+                    <h2>📘 N5 түвшин — 18 дүрэм</h2>
+                    <span class="level-badge">N5</span>
+                </div>
+<div class="grammar-list">
                 <div class="grammar-item fade-in">
                     <div class="grammar-header">
                         <span class="grammar-title">〜は〜です</span>
@@ -350,6 +355,32 @@
                     </div>
                 </div>
             </div>
+            </div>
+
+            <div class="level-section">
+                <div class="level-header fade-in">
+                    <h2>📗 N4 түвшин — 0 дүрэм</h2>
+                    <span class="level-badge">N4</span>
+                </div>
+                <p class="level-desc">Дүрэм удахгүй нэмэгдэнэ.</p>
+            </div>
+
+            <div class="level-section">
+                <div class="level-header fade-in">
+                    <h2>📙 N3 түвшин — 0 дүрэм</h2>
+                    <span class="level-badge">N3</span>
+                </div>
+                <p class="level-desc">Дүрэм удахгүй нэмэгдэнэ.</p>
+            </div>
+
+            <div class="level-section">
+                <div class="level-header fade-in">
+                    <h2>📕 N2 түвшин — 0 дүрэм</h2>
+                    <span class="level-badge">N2</span>
+                </div>
+                <p class="level-desc">Дүрэм удахгүй нэмэгдэнэ.</p>
+            </div>
+            </div>
         </div>
     </main>
 
@@ -378,5 +409,52 @@
         <a href="settings.html" class="bottom-nav-item"><i class="fas fa-cog"></i><span data-i18n="menu_settings">Тохиргоо</span></a>
     </nav>
     <script src="../script.js"></script>
+<style>
+.level-header { cursor: pointer; user-select: none; -webkit-user-select: none; }
+.level-arrow { transition: transform 0.35s ease; font-size: 0.95rem; color: var(--accent); display: inline-block; }
+.level-section.open .level-arrow { transform: rotate(180deg); }
+.level-body { overflow: hidden; transition: height 0.45s ease; }
+</style>
+<script>
+// ===== ТҮВШИНГИЙН ХЭСГҮҮДИЙГ ХУРААХ / НЭЭХ (accordion) =====
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.level-section').forEach(function(section) {
+        var header = section.querySelector('.level-header');
+        if (!header) return;
+        // Гарчигаас бусад агуулгыг нэг wrapper-т хийх
+        var body = document.createElement('div');
+        body.className = 'level-body';
+        Array.prototype.slice.call(section.children).forEach(function(child) {
+            if (child !== header) body.appendChild(child);
+        });
+        section.appendChild(body);
+        // Доош заасан сум нэмэх
+        var arrow = document.createElement('i');
+        arrow.className = 'level-arrow';
+        arrow.textContent = '▼';
+        header.appendChild(arrow);
+        // Анхдагчаар хураагдсан
+        body.style.height = '0px';
+        header.addEventListener('click', function() {
+            var isOpen = section.classList.contains('open');
+            if (isOpen) {
+                body.style.height = body.scrollHeight + 'px';
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() { body.style.height = '0px'; });
+                });
+                section.classList.remove('open');
+            } else {
+                section.classList.add('open');
+                body.style.height = body.scrollHeight + 'px';
+                setTimeout(function() {
+                    if (section.classList.contains('open')) body.style.height = 'auto';
+                    window.dispatchEvent(new Event('scroll'));
+                }, 480);
+            }
+            setTimeout(function() { window.dispatchEvent(new Event('scroll')); }, 500);
+        });
+    });
+});
+</script>
 </body>
 </html>
