@@ -4068,3 +4068,39 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     color: var(--text-primary);
     margin-bottom: 1.2rem;
 }
+
+/* ===== NAVBAR ACTIONS: өдөр/шөнө + хэл icon hamburger-ийн зүүн талд (2026-12-01) ===== */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+.navbar .theme-toggle {
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    justify-content: center;
+}
+.navbar .theme-toggle #themeText {
+    display: none;
+}
+.navbar .lang-dropdown {
+    width: auto;
+}
+.navbar .lang-dropdown-toggle {
+    width: auto;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 10px;
+    box-shadow: none;
+}
+.navbar .lang-dropdown-menu {
+    left: auto;
+    right: 0;
+    min-width: 170px;
+}
+/* Хажуугийн менюнд удирдлага байхгүй болсон тул холбоосууд бүтэн өргөн */
+.menu-links {
+    width: 100%;
+}
