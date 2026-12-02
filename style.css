@@ -4220,3 +4220,8 @@ LEVEL SECTION - ТӨВЛӨРСӨН
         background-position: center;
     }
 }
+
+/* ===== SHOWCASE КАРТ: улаан хүрээ (2026-12-02) ===== */
+.showcase-card {
+    border: 2px solid var(--accent);
+}
