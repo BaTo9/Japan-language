@@ -4206,7 +4206,16 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     aspect-ratio: auto;
     border-radius: 0;
     box-shadow: none;
-    background: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg/1920px-12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg') center / cover no-repeat;
+    background-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg/1920px-12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 85% center;
     filter: blur(6px) brightness(0.95);
     z-index: 0;
+}
+@media (min-width: 1200px) {
+    .hero-bg {
+        background-size: contain;
+        background-position: center;
+    }
 }
