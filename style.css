@@ -4177,3 +4177,20 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     .nav-links { order: 3; flex: none; margin-left: 18px; }
     .hamburger { order: 4; }
 }
+
+/* ===== HERO ЗУРАГ: жижиг, бүтэн, тод (2026-12-02) ===== */
+.hero::before {
+    z-index: 0;
+}
+.hero-bg {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(88%, 640px);
+    aspect-ratio: 1137 / 867;
+    filter: brightness(1.08);
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
