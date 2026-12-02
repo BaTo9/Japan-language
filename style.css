@@ -4215,6 +4215,7 @@ LEVEL SECTION - ТӨВЛӨРСӨН
 }
 @media (min-width: 1200px) {
     .hero-bg {
+        inset: 0;
         background-size: contain;
         background-position: center;
     }
