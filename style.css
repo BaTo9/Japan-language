@@ -4195,7 +4195,7 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     z-index: 1;
 }
 
-/* ===== HERO ЗУРАГ: дүүрэн дэвсгэр, бүдэг, тод — Фүжи (2026-12-02) ===== */
+/* ===== HERO ЗУРАГ: дүүрэн дэвсгэр, бүдэг, тод — пагода + улаан агч (2026-12-04) ===== */
 .hero::before {
     z-index: 1;
 }
@@ -4206,10 +4206,10 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     aspect-ratio: auto;
     border-radius: 0;
     box-shadow: none;
-    background-image: url('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg/1920px-12-Chureito-pagoda-and-Mount-Fuji-Japan_%2829677439878%29.jpg');
+    /* hero зураг index.html дотор inline тавигдсан (пагода + улаан агч) */
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: 62% center;
+    background-position: 75% center;
     filter: blur(6px) brightness(0.95);
     z-index: 0;
 }
