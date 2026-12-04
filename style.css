@@ -16,7 +16,7 @@ html{
 :root {
     --bg-body: #f9fafb;
     --bg-navbar: #fff;
-    --bg-hero-overlay: rgba(0, 0, 0, 0.4);
+    --bg-hero-overlay: rgba(0, 0, 0, 0.22);
     --text-primary: #1f2937;
     --text-secondary: #4b5563;
     --text-inverse: #ffffff;
@@ -31,7 +31,7 @@ html{
 [data-theme="dark"] {
     --bg-body: #111827;
     --bg-navbar: #1f2937;
-    --bg-hero-overlay: rgba(0, 0, 0, 0.7);
+    --bg-hero-overlay: rgba(0, 0, 0, 0.5);
     --text-primary: #f9fafb;
     --text-secondary: #d1d5db;
     --text-inverse: #ffffff;
