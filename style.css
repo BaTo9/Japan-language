@@ -4210,7 +4210,7 @@ LEVEL SECTION - ТӨВЛӨРСӨН
     background-repeat: no-repeat;
     background-size: cover;
     background-position: 75% center;
-    filter: blur(6px) brightness(0.95);
+    filter: blur(6px) brightness(1.15);
     z-index: 0;
 }
 @media (min-width: 1200px) {
