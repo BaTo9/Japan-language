@@ -4225,3 +4225,8 @@ LEVEL SECTION - ТӨВЛӨРСӨН
 .showcase-card {
     border: 2px solid var(--accent);
 }
+
+/* ===== ЦЭС: эхний холбоосыг хаах (X) тэмдэгтэй давхцахгүй доошлуулах (2026-12-17) ===== */
+.menu-links {
+    padding-top: 4rem;
+}
